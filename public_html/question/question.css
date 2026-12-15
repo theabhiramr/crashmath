@@ -1,0 +1,176 @@
+
+
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap');
+
+body{
+  background: #f2f6ff;
+}
+
+.container2 {
+  display: flex;
+  flex-direction: row;
+  background-color: #f2f6ff;
+  font-family: 'Roboto', sans-serif;
+} 
+
+.navigation {
+  position: relative;
+  flex: 0 0 250px;
+  background-color: #f2f6ff;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.logoTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.navigation ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  width: fit-content;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navigation li {
+  padding: 10px 20px;
+  cursor: pointer;
+  background-color: #4285f4;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.navigation li.active {
+  background-color: #fff;
+  box-shadow: 0 0 4px black;
+  color: #1a73e8;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10% 0 10%;
+  text-align: center;
+}
+
+.sections {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  margin: 0 0 10px;
+}
+
+.section-content {
+  display: none;
+}
+
+.section-content.active {
+  display: block;
+}
+
+
+.submit-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.submit-button button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 3px black;
+}
+
+.submit-button button:hover{
+  box-shadow: 0 0 6px black;
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+
+#solutions,
+#description{
+  display: none;
+}
+
+.submit-button > input{
+  margin: 20px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+#attemptCount{
+  position: relative;
+  width: fit-content;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -30px;
+}
+
+#attemptCount > p,
+#attemptCount > div{
+  display: inline-block;
+}
+
+.questionInfo{
+    display: block;
+    position: relative;
+} 
+
+.questionTitle{
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 20px;
+  background-color: #f2f6ff;
+}
+
+.questionTopic{
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 20px;
+  background-color: #f2f6ff;
+  color: cornflowerblue;
+}
+
+.questionContent{
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0 10% 0 10%;
+  background-color: #f2f6ff;
+  color: rgb(0, 0, 0);
+  margin-right: 100px;
+  width: 100%;
+}
+

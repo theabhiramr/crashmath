@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup-login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+
+    <title>CrashMath | Login</title>
+
+</head>
+<body>
+    <a href="index.html" class="close_modal" title="Close login window">&#129104;</a>
+   <div class="box">
+    <div class="container">
+
+        <div class="top">
+            <a href="signup.html">Don't have an account?</a>
+            <header>Log In to CrashMath</header>
+        </div>
+
+        <div class="input-field">
+            <input type="text" class="input" placeholder="Username" id="the_mail">
+            <i class='bx bx-user' ></i>
+        </div>
+
+        <div class="input-field">
+            <input type="Password" class="input" placeholder="Password" id="the_password">
+            <i class='bx bx-lock-alt'></i>
+        </div>
+
+        <div class="input-field">
+            <input type="submit" class="submit" value="Login" id="loginButton">
+        </div>
+
+        <div class="two-col">
+            <div class="one">
+               <input type="checkbox" name="" id="check">
+               <label for="check"> Remember Me</label>
+            </div>
+            <div class="two">
+                <label><a href="#">Forgot password?</a></label>
+            </div>
+        </div>
+    </div>
+</div>  
+  
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-analytics.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+  
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyAeM2s_ol1ACg7xparx3NY6Bt7Yo2aZDn0",
+      authDomain: "crashmath-16dc6.firebaseapp.com",
+      databaseURL: "https://crashmath-16dc6-default-rtdb.firebaseio.com",
+      projectId: "crashmath-16dc6",
+      storageBucket: "crashmath-16dc6.appspot.com",
+      messagingSenderId: "453276544751",
+      appId: "1:453276544751:web:b3ec5340965a73589b351a",
+      measurementId: "G-HBMJNS9SQZ"
+    };
+  
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+
+    import {getDatabase, ref, get, set, child, update, remove}
+    from "https://www.gstatic.com/firebasejs/9.19.1/firebase-database.js";
+
+    import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+        signOut
+    //Update the below URL with the appropriate version if necessary.
+    } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-auth.js";
+
+    const db = getDatabase();
+    
+    const auth = getAuth(app);
+
+    const userSignOut = async() => {
+        await signOut(auth);
+    }
+
+    const userSignIn = async(signInEmail,signInPassword) => {
+            signInWithEmailAndPassword(auth, signInEmail, signInPassword)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                window.location.href = "index.html";
+            })
+            .catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                console.log(errorCode + errorMessage);
+                alert(errorMessage);
+            })
+        }
+
+    const getUserInfo = ()=>{
+        let email = document.querySelector("#the_mail").value;
+        let password = document.querySelector("#the_password").value;
+        userSignIn(email, password);
+    }
+
+     document.querySelector("#loginButton").addEventListener("click", getUserInfo)
+
+  </script>
+</body>
+</html>

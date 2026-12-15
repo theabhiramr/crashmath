@@ -1,0 +1,148 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 0;
+}
+
+.container h1 {
+	margin: 0;
+}
+
+.container nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.container nav li {
+	margin-left: 20px;
+}
+
+.container nav a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.container nav a:hover {
+	text-decoration: underline;
+}
+
+.container #welcome {
+	background-color: #f2f2f2;
+	padding: 100px 20px;
+	text-align: center;
+}
+
+.container #welcome h2 {
+	margin-top: 0;
+}
+
+.container #features {
+	padding: 100px 20px;
+	background-color: #fff;
+}
+
+.container #features h2 {
+	margin-top: 0;
+	text-align: center;
+}
+
+.container #features ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-around;
+}
+
+.container #features li {
+	width: 300px;
+	margin-bottom: 40px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.container #features .icon {
+	font-size: 48px;
+	color: #333;
+	margin-bottom: 20px;
+}
+
+.container #features h3 {
+	margin: 0;
+}
+
+.container #features p {
+	color: #777;
+}
+
+.container #call-to-action {
+	background-color: #333;
+	color: #fff;
+	padding: 100px 20px;
+	text-align: center;
+}
+
+.container #call-to-action h2 {
+	margin-top: 0;
+}
+
+.container .cta {
+	display: inline-block;
+	background-color: #fff;
+	color: #333;
+	padding: 10px 20px;
+	border-radius: 20px;
+	text-decoration: none;
+	margin-top: 20px;
+	font-weight: bold;
+}
+
+/* footer styles */
+.container footer {
+	background-color: #3d3d3d;
+	color: #fff;
+	padding: 1.5rem 1rem;
+	text-align: center; /* changed from center to left */
+}
+
+.container .footer-container {
+	max-width: 0px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* responsive styles for extra-large screens */
+@media only screen and (min-width: 1200px) {
+	.features-container {
+		max-width: 1400px;
+	}
+	.feature-card {
+		max-width: 400px;
+	}
+	.footer-container {
+		max-width: 1400px;
+	}
+}
+
+@media (max-width: 768px) {
+	.container nav {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.container nav li {
+		margin-left: 0;
+		margin-bottom: 10px;
+	}
+
+	.container #features li {
+		width: 100%;
+	}
+}

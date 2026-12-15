@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CrashMath</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="HelpCenter.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <a href="index.html" class="logo"><img src="images/crashmath_long.png" alt=""></a>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="courses.html">Courses</a>
+                    </li>
+                    <li>
+                        <a href="community.html">Community</a>
+                    </li>
+                    <li>
+                        <a href="about.html" class="active">About</a>
+                    </li>
+                </ul>
+                <div class="login-signup" id="login-signup">
+                    <a href="login.html" id="login_button" class="login_button" style="display: none;">Log In</a>
+                    <a href="signup.html" id="signup_button" class="signup_button" style="display: none;">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+        <div class="header-right">
+            <button id="userProfile">U</button>
+            <div class="login-signup">
+                <a href="login.html" id="login_button" class="login_button" style="display: none;">Log In</a>
+                <a href="signup.html" id="signup_button" class="signup_button" style="display: none;">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h1>CrashMath Help Center</h1>
+        <br><br><br>
+        <div id="chat-container">
+            <ul id="messages"></ul>
+            <div id="input-container">
+                <input type="text" id="user-input" placeholder="Type your message...">
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+    <script src="HelpCenter.js"></script>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyAeM2s_ol1ACg7xparx3NY6Bt7Yo2aZDn0",
+          authDomain: "crashmath-16dc6.firebaseapp.com",
+          databaseURL: "https://crashmath-16dc6-default-rtdb.firebaseio.com",
+          projectId: "crashmath-16dc6",
+          storageBucket: "crashmath-16dc6.appspot.com",
+          messagingSenderId: "453276544751",
+          appId: "1:453276544751:web:b3ec5340965a73589b351a",
+          measurementId: "G-HBMJNS9SQZ"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    
+        import {getDatabase, ref, get, set, child, update, remove}
+        from "https://www.gstatic.com/firebasejs/9.19.1/firebase-database.js";
+    
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
+        //Update the below URL with the appropriate version if necessary.
+        } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-auth.js";
+    
+        const db = getDatabase();
+        
+        const auth = getAuth(app);
+    
+        const userSignOut = async() => {
+            await signOut(auth);
+        }
+    
+        const checkIfUserSignedIn = async() => {
+            onAuthStateChanged(auth, (user) => {
+                var userLogo = document.querySelector(".header-right > button");
+                var loginSignup = document.querySelectorAll(".login-signup > a");
+                if (user) {
+                    const uid = user.uid;
+                    const userInitial = user.email.charAt(0).toUpperCase();
+                    console.log("signed in!");
+                    userLogo.style.display = "block";
+                    userLogo.innerHTML = userInitial;
+                    loginSignup.forEach(element => {
+                        element.style.display = "none";
+                    });
+                    var aiPrompt = [];
+                    var questionList;
+                    const dbref = ref(db);
+                    get(child(dbref, "questions"))
+                        .then((snapshot)=>{
+                            if(snapshot.exists()){
+                                questionList = JSON.parse(snapshot.val().qList);
+                            }
+                            for (let id of questionList) {
+                                const dbref2 = ref(db);
+                                get(child(dbref2, "questions/q"+String(id)))
+                                .then((snapshot)=>{
+                                    if(snapshot.exists()){
+                                        var title = snapshot.val().questionTitle;
+                                        var topic = snapshot.val().topic;
+                                        var qID = "q"+String(id);
+                                        aiPrompt.push([qID,title,topic]);
+                                        gptPrompt = `Here are some information about the questions in the CrashMath's Database. The data is stringified version
+                                        of a 2D array. Array contains small arrays in the form of [question ID, question title, question topic]. Please answer users questions
+                                        if they have any questions about the question. Here is the 2D array containing the question information:
+                                        ${JSON.stringify(aiPrompt)}
+                                        Also, I want you to do something specific in a particular situation. If user want to see a question
+                                        about a topic or wants to see a specific question please respond in the following format. Please use the exact format provided between quotes when
+                                        user want to see a specific question. "w.locate.[question ID]" For example response can be one of the following: "w.locate.q1000", "w.locate.q1210"
+                                        Remember! you will respond with this format. Do not use any other word or letter. Just use this format in your response to the user.
+                                        Please respond in this format if user want to go to a specific question. Otherwise, response normally and be a helpfull assistant. PLease only 
+                                        be a helpful assitant if user not tells you to go to a specific question.
+                                        `
+                                    }else{
+                                        console.log("Data not found");
+                                    }
+                                })  
+                        .catch((error)=>{
+                            alert(error)
+                    })
+                                
+                            }
+                        })
+                        .catch((error)=>{
+                            alert(error)
+                    })
+                }
+                else{
+                    userLogo.style.display = "none";
+                    loginSignup.forEach(element => {
+                        element.style.display = "inline-block";
+                    });
+                }})
+        }
+        checkIfUserSignedIn();
+    
+        const userLogoClicked = () => {
+            window.location.href = "profile.html";
+        }
+    
+        document.querySelector("#userProfile").addEventListener("click", userLogoClicked);
+      </script>
+</body>
+</html>
+
